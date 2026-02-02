@@ -1,0 +1,73 @@
+# LinkedIn Post Topics Configuration
+# Define your post topics and rotation schedule
+
+topics:
+  # Monday - System Design
+  monday:
+    topic: "System Design and Architecture"
+    context: |
+      Focus on scalable system design patterns, microservices architecture,
+      distributed systems, and real-world implementation examples.
+    style: "technical"
+    
+  # Tuesday - AI/ML
+  tuesday:
+    topic: "AI and Machine Learning Applications"
+    context: |
+      Discuss practical AI/ML implementations, LLM applications, 
+      multi-agent systems, and emerging AI technologies.
+    style: "professional"
+    
+  # Wednesday - Full Stack Development
+  wednesday:
+    topic: "Full Stack Development Best Practices"
+    context: |
+      Share insights on modern web development, frameworks like Vue.js/React,
+      backend technologies, API design, and developer productivity.
+    style: "technical"
+    
+  # Thursday - Automation & DevOps
+  thursday:
+    topic: "Automation and DevOps"
+    context: |
+      Discuss workflow automation, CI/CD pipelines, infrastructure as code,
+      and improving development workflows.
+    style: "professional"
+    
+  # Friday - Career & Learning
+  friday:
+    topic: "Career Development and Continuous Learning"
+    context: |
+      Share career insights, learning strategies, interview preparation,
+      and professional growth experiences.
+    style: "casual"
+
+# Custom topics you can rotate through
+custom_topics:
+  - topic: "LangGraph and Multi-Agent Systems"
+    context: "Real-world implementation of hierarchical agent architectures"
+    
+  - topic: "WebSocket Streaming with LLMs"
+    context: "Building real-time AI applications with streaming responses"
+    
+  - topic: "Database Optimization Strategies"
+    context: "Query performance tuning and indexing best practices"
+    
+  - topic: "Microservices vs Monoliths"
+    context: "When to use each architecture and migration strategies"
+    
+  - topic: "Python Performance Optimization"
+    context: "Profiling, async programming, and optimization techniques"
+    
+  - topic: "Interview Preparation Tips"
+    context: "Technical interviews, behavioral questions, and system design rounds"
+
+# Special event topics (override defaults when needed)
+special_topics:
+  - topic: "Year in Review: Tech Trends 2025"
+    context: "Major technological advancements and predictions"
+    schedule: "2025-12-28"
+    
+  - topic: "New Year, New Skills"
+    context: "Setting technical learning goals for the year"
+    schedule: "2025-01-01"

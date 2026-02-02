@@ -1,0 +1,276 @@
+2026-01-31 10:41:34,963 - mcp_linkedin_client - ERROR - Failed to connect to LinkedIn MCP server: 1 validation error for StdioServerParameters
+args.0
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_type
+2026-01-31 10:42:37,121 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 10:42:37,131 - content_generator - INFO - Generated post successfully for topic: Testing the new system
+2026-01-31 10:44:03,916 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 10:44:03,916 - main - INFO - LinkedIn Agent initialized successfully
+2026-01-31 10:44:03,916 - main - INFO - Starting post creation for topic: Hello LinkedIn
+2026-01-31 10:44:03,916 - main - INFO - Generating content with LangChain agent...
+2026-01-31 10:44:13,890 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 10:44:13,899 - content_generator - INFO - Generated post successfully for topic: Hello LinkedIn
+2026-01-31 10:44:13,899 - main - INFO - Content generated (1476 characters)
+2026-01-31 10:44:13,899 - main - INFO - Content preview: The simple "hello" is the most underutilized tool in your professional arsenal.
+
+We spend hours perf...
+2026-01-31 10:44:13,899 - main - INFO - Connecting to LinkedIn via MCP...
+2026-01-31 10:44:13,899 - mcp_linkedin_client - ERROR - Failed to connect to LinkedIn MCP server: 1 validation error for StdioServerParameters
+args.0
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_type
+2026-01-31 10:44:13,899 - main - ERROR - Failed to create and post: 1 validation error for StdioServerParameters
+args.0
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_type
+Traceback (most recent call last):
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/main.py", line 112, in create_and_post
+    async with LinkedInMCPClient(self.mcp_server_path) as linkedin_client:
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/mcp_linkedin_client.py", line 23, in __aenter__
+    await self.connect()
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/mcp_linkedin_client.py", line 33, in connect
+    server_params = StdioServerParameters(
+        command="node",
+        args=[self.server_path],
+        env=None
+    )
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/env6/lib/python3.14/site-packages/pydantic/main.py", line 250, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for StdioServerParameters
+args.0
+  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_type
+2026-01-31 10:47:56,145 - __main__ - ERROR - Fatal error: MCP_SERVER_PATH not set in .env file
+Traceback (most recent call last):
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/main.py", line 255, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/main.py", line 209, in main
+    raise ValueError("MCP_SERVER_PATH not set in .env file")
+ValueError: MCP_SERVER_PATH not set in .env file
+2026-01-31 12:41:26,941 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 12:41:26,942 - main - INFO - LinkedIn Agent initialized successfully
+2026-01-31 12:41:26,942 - main - INFO - Starting post creation for topic: Hello
+2026-01-31 12:41:26,942 - main - INFO - Generating content with LangChain agent...
+2026-01-31 12:41:36,095 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 12:41:36,107 - content_generator - INFO - Generated post successfully for topic: Hello
+2026-01-31 12:41:36,107 - main - INFO - Content generated (1466 characters)
+2026-01-31 12:41:36,107 - main - INFO - Content preview: **The simplest greeting holds the most powerful lesson in professional communication.**
+
+"Hello" see...
+2026-01-31 12:41:36,107 - main - INFO - Connecting to LinkedIn via MCP...
+2026-01-31 12:41:36,109 - mcp_linkedin_client - ERROR - Failed to connect to LinkedIn MCP server: '_AsyncGeneratorContextManager' object can't be awaited
+2026-01-31 12:41:36,109 - main - ERROR - Failed to create and post: '_AsyncGeneratorContextManager' object can't be awaited
+Traceback (most recent call last):
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/main.py", line 113, in create_and_post
+    async with LinkedInMCPClient(self.mcp_server_path) as linkedin_client:
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/mcp_linkedin_client.py", line 23, in __aenter__
+    await self.connect()
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/mcp_linkedin_client.py", line 39, in connect
+    self.stdio_transport = await stdio_client(server_params)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '_AsyncGeneratorContextManager' object can't be awaited
+2026-01-31 14:03:16,081 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 14:03:16,081 - __main__ - INFO - LinkedIn Agent initialized successfully
+2026-01-31 14:03:16,081 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-31 14:03:16,081 - scheduler - INFO - Scheduled daily post at 09:00 America/Phoenix (Job ID: daily_linkedin_post)
+2026-01-31 14:03:16,082 - __main__ - INFO - Daily post scheduled at 09:00
+2026-01-31 14:03:16,082 - __main__ - INFO - Starting LinkedIn Agent...
+2026-01-31 14:03:16,082 - apscheduler.scheduler - INFO - Added job "LinkedInAgent.scheduled_post_job" to job store "default"
+2026-01-31 14:03:16,082 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-31 14:03:16,082 - scheduler - INFO - Scheduler started
+2026-01-31 14:03:16,082 - scheduler - INFO - Active jobs: 1
+2026-01-31 14:03:16,082 - scheduler - INFO -   - daily_linkedin_post: 2026-02-01 09:00:00-07:00
+2026-01-31 14:03:16,082 - __main__ - INFO - Active scheduled jobs: 1
+2026-01-31 14:03:16,082 - __main__ - INFO -   - daily_linkedin_post: Next run at 2026-02-01 09:00:00-07:00
+2026-01-31 14:03:16,082 - __main__ - INFO - LinkedIn Agent is running. Press Ctrl+C to stop.
+2026-01-31 14:04:21,502 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 14:04:21,502 - __main__ - INFO - LinkedIn Agent initialized successfully
+2026-01-31 14:04:21,502 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-31 14:04:21,502 - scheduler - INFO - Scheduled daily post at 14:05 America/Phoenix (Job ID: daily_linkedin_post)
+2026-01-31 14:04:21,502 - __main__ - INFO - Daily post scheduled at 14:05
+2026-01-31 14:04:21,502 - __main__ - INFO - Starting LinkedIn Agent...
+2026-01-31 14:04:21,502 - apscheduler.scheduler - INFO - Added job "LinkedInAgent.scheduled_post_job" to job store "default"
+2026-01-31 14:04:21,502 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-31 14:04:21,502 - scheduler - INFO - Scheduler started
+2026-01-31 14:04:21,502 - scheduler - INFO - Active jobs: 1
+2026-01-31 14:04:21,502 - scheduler - INFO -   - daily_linkedin_post: 2026-01-31 14:05:00-07:00
+2026-01-31 14:04:21,502 - __main__ - INFO - Active scheduled jobs: 1
+2026-01-31 14:04:21,502 - __main__ - INFO -   - daily_linkedin_post: Next run at 2026-01-31 14:05:00-07:00
+2026-01-31 14:04:21,502 - __main__ - INFO - LinkedIn Agent is running. Press Ctrl+C to stop.
+2026-01-31 14:05:00,002 - apscheduler.executors.default - INFO - Running job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='14', minute='5'], next run at: 2026-02-01 14:05:00 MST)" (scheduled at 2026-01-31 14:05:00-07:00)
+2026-01-31 14:05:00,003 - __main__ - INFO - ============================================================
+2026-01-31 14:05:00,003 - __main__ - INFO - Executing scheduled LinkedIn post
+2026-01-31 14:05:00,003 - __main__ - INFO - ============================================================
+2026-01-31 14:05:00,003 - topic_loader - INFO - Using random custom topic: Python Performance Optimization
+2026-01-31 14:05:00,003 - __main__ - INFO - Today's topic: Python Performance Optimization
+2026-01-31 14:05:00,007 - apscheduler.executors.default - ERROR - Job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='14', minute='5'], next run at: 2026-02-01 14:05:00 MST)" raised an exception
+Traceback (most recent call last):
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/env6/lib/python3.14/site-packages/apscheduler/executors/base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/main.py", line 146, in scheduled_post_job
+    logger.info(f"Style: {topic_config['style']}")
+                          ~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'style'
+2026-01-31 14:24:28,254 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 14:24:28,255 - __main__ - INFO - LinkedIn Agent initialized successfully
+2026-01-31 14:24:28,255 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-31 14:24:28,255 - scheduler - INFO - Scheduled daily post at 14:05 America/Phoenix (Job ID: daily_linkedin_post)
+2026-01-31 14:24:28,255 - __main__ - INFO - Daily post scheduled at 14:05
+2026-01-31 14:24:28,255 - __main__ - INFO - Starting LinkedIn Agent...
+2026-01-31 14:24:28,255 - apscheduler.scheduler - INFO - Added job "LinkedInAgent.scheduled_post_job" to job store "default"
+2026-01-31 14:24:28,255 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-31 14:24:28,255 - scheduler - INFO - Scheduler started
+2026-01-31 14:24:28,255 - scheduler - INFO - Active jobs: 1
+2026-01-31 14:24:28,255 - scheduler - INFO -   - daily_linkedin_post: 2026-02-01 14:05:00-07:00
+2026-01-31 14:24:28,255 - __main__ - INFO - Active scheduled jobs: 1
+2026-01-31 14:24:28,255 - __main__ - INFO -   - daily_linkedin_post: Next run at 2026-02-01 14:05:00-07:00
+2026-01-31 14:24:28,255 - __main__ - INFO - LinkedIn Agent is running. Press Ctrl+C to stop.
+2026-01-31 14:59:06,744 - mcp_linkedin_client - INFO - Successfully connected to LinkedIn MCP server
+2026-01-31 14:59:06,748 - mcp_linkedin_client - INFO - Exiting LinkedIn MCP client with message: 
+2026-01-31 15:10:22,413 - mcp_linkedin_client - INFO - Successfully connected to LinkedIn MCP server
+2026-01-31 15:10:22,416 - mcp_linkedin_client - INFO - Exiting LinkedIn MCP client with message: 
+2026-01-31 15:23:29,783 - mcp_linkedin_client - INFO - Successfully connected to LinkedIn MCP server
+2026-01-31 15:23:29,787 - mcp_linkedin_client - INFO - Exiting LinkedIn MCP client with message: 
+2026-01-31 15:25:13,383 - mcp_linkedin_client - INFO - Successfully connected to LinkedIn MCP server
+2026-01-31 15:25:13,388 - mcp_linkedin_client - INFO - Exiting LinkedIn MCP client with message: 
+2026-01-31 15:26:12,121 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 15:26:12,131 - content_generator - INFO - Generated post successfully for topic: System design patterns for scalable applications
+2026-01-31 16:29:05,231 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 16:29:05,244 - content_generator - INFO - Generated post successfully for topic: System design patterns for scalable applications
+2026-01-31 16:33:36,606 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 16:33:36,606 - main - INFO - LinkedIn Agent initialized successfully
+2026-01-31 16:33:36,606 - main - INFO - Starting post creation for topic: Multi-agent systems with LangGraph
+2026-01-31 16:33:36,606 - main - INFO - Generating content with LangChain agent...
+2026-01-31 16:33:46,678 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 16:33:46,687 - content_generator - INFO - Generated post successfully for topic: Multi-agent systems with LangGraph
+2026-01-31 16:33:46,687 - main - INFO - Content generated (1628 characters)
+2026-01-31 16:33:46,687 - main - INFO - Content preview: **The future of AI isn't single models—it's orchestrated teams of specialized agents working in conc...
+2026-01-31 16:33:46,687 - main - INFO - Connecting to LinkedIn via MCP...
+2026-01-31 16:33:46,808 - mcp_linkedin_client - INFO - Successfully connected to LinkedIn MCP server
+2026-01-31 16:33:46,811 - mcp_linkedin_client - INFO - Post created successfully: meta=None content=[TextContent(type='text', text='{\n  "success": true,\n  "message": "Mock post created successfully (not posted to real LinkedIn)",\n  "post": {\n    "id": "mock-post-1",\n    "text": "**The future of AI isn\'t single models—it\'s orchestrated teams of specialized agents working in concert.**\\n\\nAfter implementing LangGraph for multi-agent systems across several enterprise projects, I\'ve witnessed firsthand how this approach transforms complex workflows that would overwhelm traditional LLM applications.\\n\\nHere\'s what makes multi-agent systems with LangGraph particularly powerful:\\n\\n**Real-world applications I\'ve seen succeed:**\\n\\nA financial services team built a document processing pipeline where specialized agents handle extraction, validation, compliance checking, and summarization—each optimized for its specific task. The result? 70% faster processing with higher accuracy than monolithic approaches.\\n\\nAn e-commerce company deployed agents for customer inquiry routing, product research, and response generation. The system intelligently delegates tasks based on query complexity, escalating only when necessary.\\n\\n**Key implementation insights:**\\n\\nDefine clear agent roles and boundaries upfront. Ambiguity creates bottlenecks.\\n\\nUse LangGraph\'s state management to maintain context across agent handoffs—this is critical for coherent multi-step workflows.\\n\\nStart simple with 2-3 agents before scaling. Complexity compounds quickly.\\n\\nThe shift from \\"one AI does everything\\" to \\"specialized AIs collaborate\\" mirrors how high-performing human teams operate. We\'re finally building AI systems that reflect this reality.\\n\\n**What complex workflow in your organization could benefit from a multi-agent approach?**\\n\\n#ArtificialIntelligence #MachineLearning #LangGraph #AIEngineering #EnterpriseAI #TechLeadership",\n    "visibility": "PUBLIC",\n    "author": "mock-user-12345",\n    "createdAt": "2026-01-31T23:33:46.809Z",\n    "likes": 0,\n    "comments": 0,\n    "shares": 0,\n    "url": "https://www.linkedin.com/feed/update/mock-post-1"\n  },\n  "note": "This is a simulated response. No real LinkedIn post was made."\n}', annotations=None, meta=None)] structuredContent=None isError=False
+2026-01-31 16:33:46,814 - mcp_linkedin_client - INFO - Exiting LinkedIn MCP client with message: 
+2026-01-31 16:33:46,814 - main - INFO - Post published successfully! Result: meta=None content=[TextContent(type='text', text='{\n  "success": true,\n  "message": "Mock post created successfully (not posted to real LinkedIn)",\n  "post": {\n    "id": "mock-post-1",\n    "text": "**The future of AI isn\'t single models—it\'s orchestrated teams of specialized agents working in concert.**\\n\\nAfter implementing LangGraph for multi-agent systems across several enterprise projects, I\'ve witnessed firsthand how this approach transforms complex workflows that would overwhelm traditional LLM applications.\\n\\nHere\'s what makes multi-agent systems with LangGraph particularly powerful:\\n\\n**Real-world applications I\'ve seen succeed:**\\n\\nA financial services team built a document processing pipeline where specialized agents handle extraction, validation, compliance checking, and summarization—each optimized for its specific task. The result? 70% faster processing with higher accuracy than monolithic approaches.\\n\\nAn e-commerce company deployed agents for customer inquiry routing, product research, and response generation. The system intelligently delegates tasks based on query complexity, escalating only when necessary.\\n\\n**Key implementation insights:**\\n\\nDefine clear agent roles and boundaries upfront. Ambiguity creates bottlenecks.\\n\\nUse LangGraph\'s state management to maintain context across agent handoffs—this is critical for coherent multi-step workflows.\\n\\nStart simple with 2-3 agents before scaling. Complexity compounds quickly.\\n\\nThe shift from \\"one AI does everything\\" to \\"specialized AIs collaborate\\" mirrors how high-performing human teams operate. We\'re finally building AI systems that reflect this reality.\\n\\n**What complex workflow in your organization could benefit from a multi-agent approach?**\\n\\n#ArtificialIntelligence #MachineLearning #LangGraph #AIEngineering #EnterpriseAI #TechLeadership",\n    "visibility": "PUBLIC",\n    "author": "mock-user-12345",\n    "createdAt": "2026-01-31T23:33:46.809Z",\n    "likes": 0,\n    "comments": 0,\n    "shares": 0,\n    "url": "https://www.linkedin.com/feed/update/mock-post-1"\n  },\n  "note": "This is a simulated response. No real LinkedIn post was made."\n}', annotations=None, meta=None)] structuredContent=None isError=False
+2026-01-31 16:43:02,376 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 16:43:02,376 - __main__ - INFO - LinkedIn Agent initialized successfully
+2026-01-31 16:43:02,376 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-31 16:43:02,376 - scheduler - INFO - Scheduled daily post at 16:43 America/Phoenix (Job ID: daily_linkedin_post)
+2026-01-31 16:43:02,376 - __main__ - INFO - Daily post scheduled at 16:43
+2026-01-31 16:43:02,376 - __main__ - INFO - Starting LinkedIn Agent...
+2026-01-31 16:43:02,378 - apscheduler.scheduler - INFO - Added job "LinkedInAgent.scheduled_post_job" to job store "default"
+2026-01-31 16:43:02,378 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-31 16:43:02,378 - scheduler - INFO - Scheduler started
+2026-01-31 16:43:02,378 - scheduler - INFO - Active jobs: 1
+2026-01-31 16:43:02,378 - scheduler - INFO -   - daily_linkedin_post: 2026-02-01 16:43:00-07:00
+2026-01-31 16:43:02,379 - __main__ - INFO - Active scheduled jobs: 1
+2026-01-31 16:43:02,379 - __main__ - INFO -   - daily_linkedin_post: Next run at 2026-02-01 16:43:00-07:00
+2026-01-31 16:43:02,379 - __main__ - INFO - LinkedIn Agent is running. Press Ctrl+C to stop.
+2026-01-31 16:45:14,666 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 16:45:14,666 - __main__ - INFO - LinkedIn Agent initialized successfully
+2026-01-31 16:45:14,666 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-31 16:45:14,666 - scheduler - INFO - Scheduled daily post at 16:46 America/Phoenix (Job ID: daily_linkedin_post)
+2026-01-31 16:45:14,666 - __main__ - INFO - Daily post scheduled at 16:46
+2026-01-31 16:45:14,666 - __main__ - INFO - Starting LinkedIn Agent...
+2026-01-31 16:45:14,667 - apscheduler.scheduler - INFO - Added job "LinkedInAgent.scheduled_post_job" to job store "default"
+2026-01-31 16:45:14,667 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-31 16:45:14,667 - scheduler - INFO - Scheduler started
+2026-01-31 16:45:14,667 - scheduler - INFO - Active jobs: 1
+2026-01-31 16:45:14,667 - scheduler - INFO -   - daily_linkedin_post: 2026-01-31 16:46:00-07:00
+2026-01-31 16:45:14,667 - __main__ - INFO - Active scheduled jobs: 1
+2026-01-31 16:45:14,667 - __main__ - INFO -   - daily_linkedin_post: Next run at 2026-01-31 16:46:00-07:00
+2026-01-31 16:45:14,667 - __main__ - INFO - LinkedIn Agent is running. Press Ctrl+C to stop.
+2026-01-31 16:46:00,002 - apscheduler.executors.default - INFO - Running job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='16', minute='46'], next run at: 2026-02-01 16:46:00 MST)" (scheduled at 2026-01-31 16:46:00-07:00)
+2026-01-31 16:46:00,003 - __main__ - INFO - ============================================================
+2026-01-31 16:46:00,003 - __main__ - INFO - Executing scheduled LinkedIn post
+2026-01-31 16:46:00,003 - __main__ - INFO - ============================================================
+2026-01-31 16:46:00,003 - topic_loader - INFO - Using random custom topic: Database Optimization Strategies
+2026-01-31 16:46:00,003 - __main__ - INFO - Today's topic: Database Optimization Strategies
+2026-01-31 16:46:00,007 - apscheduler.executors.default - ERROR - Job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='16', minute='46'], next run at: 2026-02-01 16:46:00 MST)" raised an exception
+Traceback (most recent call last):
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/env6/lib/python3.14/site-packages/apscheduler/executors/base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/adarsha/Downloads/linkedin-mcp-agent 6/main.py", line 146, in scheduled_post_job
+    logger.info(f"Style: {topic_config['style']}")
+                          ~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'style'
+2026-01-31 17:03:38,756 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 17:03:38,756 - __main__ - INFO - LinkedIn Agent initialized successfully
+2026-01-31 17:03:38,756 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-31 17:03:38,756 - scheduler - INFO - Scheduled daily post at 17:04 America/Phoenix (Job ID: daily_linkedin_post)
+2026-01-31 17:03:38,756 - __main__ - INFO - Daily post scheduled at 17:04
+2026-01-31 17:03:38,756 - __main__ - INFO - Starting LinkedIn Agent...
+2026-01-31 17:03:38,757 - apscheduler.scheduler - INFO - Added job "LinkedInAgent.scheduled_post_job" to job store "default"
+2026-01-31 17:03:38,757 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-31 17:03:38,757 - scheduler - INFO - Scheduler started
+2026-01-31 17:03:38,757 - scheduler - INFO - Active jobs: 1
+2026-01-31 17:03:38,757 - scheduler - INFO -   - daily_linkedin_post: 2026-01-31 17:04:00-07:00
+2026-01-31 17:03:38,757 - __main__ - INFO - Active scheduled jobs: 1
+2026-01-31 17:03:38,757 - __main__ - INFO -   - daily_linkedin_post: Next run at 2026-01-31 17:04:00-07:00
+2026-01-31 17:03:38,757 - __main__ - INFO - LinkedIn Agent is running. Press Ctrl+C to stop.
+2026-01-31 17:04:00,002 - apscheduler.executors.default - INFO - Running job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='17', minute='4'], next run at: 2026-02-01 17:04:00 MST)" (scheduled at 2026-01-31 17:04:00-07:00)
+2026-01-31 17:04:00,002 - __main__ - INFO - ============================================================
+2026-01-31 17:04:00,002 - __main__ - INFO - Executing scheduled LinkedIn post
+2026-01-31 17:04:00,002 - __main__ - INFO - ============================================================
+2026-01-31 17:04:00,003 - topic_loader - INFO - Using random custom topic: Database Optimization Strategies
+2026-01-31 17:04:00,003 - __main__ - INFO - Starting post creation for topic: Database Optimization Strategies
+2026-01-31 17:04:00,003 - __main__ - INFO - Generating content with LangChain agent...
+2026-01-31 17:04:09,512 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 17:04:09,521 - content_generator - INFO - Generated post successfully for topic: Database Optimization Strategies
+2026-01-31 17:04:09,522 - __main__ - INFO - Content generated (1577 characters)
+2026-01-31 17:04:09,522 - __main__ - INFO - Content preview: **A 2-second delay in query response time can cost your business millions in lost productivity.**
+
+I...
+2026-01-31 17:04:09,522 - __main__ - INFO - Connecting to LinkedIn via MCP...
+2026-01-31 17:04:09,665 - mcp_linkedin_client - INFO - Successfully connected to LinkedIn MCP server
+2026-01-31 17:04:09,669 - mcp_linkedin_client - INFO - Post created successfully: meta=None content=[TextContent(type='text', text='{\n  "success": true,\n  "message": "Mock post created successfully (not posted to real LinkedIn)",\n  "post": {\n    "id": "mock-post-1",\n    "text": "**A 2-second delay in query response time can cost your business millions in lost productivity.**\\n\\nI\'ve spent the last decade optimizing databases, and I\'ve seen the same performance killers repeatedly sabotage even the most well-architected systems.\\n\\nHere\'s what actually moves the needle:\\n\\n**Index strategically, not excessively.** Every index speeds up reads but slows down writes. Focus on columns in WHERE clauses, JOIN conditions, and ORDER BY statements. Monitor your query patterns before adding indexes blindly.\\n\\n**Query execution plans are your best friend.** Most developers skip this step, but analyzing execution plans reveals exactly where your queries bog down. Look for table scans, nested loops on large datasets, and missing index warnings.\\n\\n**Partition large tables intelligently.** When tables exceed millions of rows, partitioning by date or key ranges can dramatically reduce query scan times. This is especially critical for time-series data and historical reporting.\\n\\n**Cache what matters, not everything.** Identify your top 20% of queries that consume 80% of resources. Implement strategic caching at the application or database layer for these high-impact queries.\\n\\nThe difference between a sluggish application and a performant one often comes down to these fundamentals, not expensive hardware upgrades.\\n\\nWhat\'s the most impactful optimization you\'ve implemented in your database environment? I\'d love to hear what worked (or didn\'t) for your use case.\\n\\n#DatabaseOptimization #DataEngineering #SoftwareEngineering #PerformanceTuning #TechLeadership",\n    "visibility": "PUBLIC",\n    "author": "mock-user-12345",\n    "createdAt": "2026-02-01T00:04:09.666Z",\n    "likes": 0,\n    "comments": 0,\n    "shares": 0,\n    "url": "https://www.linkedin.com/feed/update/mock-post-1"\n  },\n  "note": "This is a simulated response. No real LinkedIn post was made."\n}', annotations=None, meta=None)] structuredContent=None isError=False
+2026-01-31 17:04:09,672 - mcp_linkedin_client - INFO - Exiting LinkedIn MCP client with message: 
+2026-01-31 17:04:09,672 - __main__ - INFO - Post published successfully! Result: meta=None content=[TextContent(type='text', text='{\n  "success": true,\n  "message": "Mock post created successfully (not posted to real LinkedIn)",\n  "post": {\n    "id": "mock-post-1",\n    "text": "**A 2-second delay in query response time can cost your business millions in lost productivity.**\\n\\nI\'ve spent the last decade optimizing databases, and I\'ve seen the same performance killers repeatedly sabotage even the most well-architected systems.\\n\\nHere\'s what actually moves the needle:\\n\\n**Index strategically, not excessively.** Every index speeds up reads but slows down writes. Focus on columns in WHERE clauses, JOIN conditions, and ORDER BY statements. Monitor your query patterns before adding indexes blindly.\\n\\n**Query execution plans are your best friend.** Most developers skip this step, but analyzing execution plans reveals exactly where your queries bog down. Look for table scans, nested loops on large datasets, and missing index warnings.\\n\\n**Partition large tables intelligently.** When tables exceed millions of rows, partitioning by date or key ranges can dramatically reduce query scan times. This is especially critical for time-series data and historical reporting.\\n\\n**Cache what matters, not everything.** Identify your top 20% of queries that consume 80% of resources. Implement strategic caching at the application or database layer for these high-impact queries.\\n\\nThe difference between a sluggish application and a performant one often comes down to these fundamentals, not expensive hardware upgrades.\\n\\nWhat\'s the most impactful optimization you\'ve implemented in your database environment? I\'d love to hear what worked (or didn\'t) for your use case.\\n\\n#DatabaseOptimization #DataEngineering #SoftwareEngineering #PerformanceTuning #TechLeadership",\n    "visibility": "PUBLIC",\n    "author": "mock-user-12345",\n    "createdAt": "2026-02-01T00:04:09.666Z",\n    "likes": 0,\n    "comments": 0,\n    "shares": 0,\n    "url": "https://www.linkedin.com/feed/update/mock-post-1"\n  },\n  "note": "This is a simulated response. No real LinkedIn post was made."\n}', annotations=None, meta=None)] structuredContent=None isError=False
+2026-01-31 17:04:09,672 - __main__ - INFO - Scheduled post completed successfully
+2026-01-31 17:04:09,672 - apscheduler.executors.default - INFO - Job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='17', minute='4'], next run at: 2026-02-01 17:04:00 MST)" executed successfully
+2026-01-31 17:57:25,468 - topic_loader - INFO - Loaded topics: 5 daily, 6 custom, 2 special
+2026-01-31 17:57:25,469 - __main__ - INFO - LinkedIn Agent initialized successfully
+2026-01-31 17:57:25,469 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-31 17:57:25,469 - scheduler - INFO - Scheduled daily post at 17:58 America/Phoenix (Job ID: daily_linkedin_post)
+2026-01-31 17:57:25,469 - __main__ - INFO - Daily post scheduled at 17:58
+2026-01-31 17:57:25,469 - __main__ - INFO - Starting LinkedIn Agent...
+2026-01-31 17:57:25,469 - apscheduler.scheduler - INFO - Added job "LinkedInAgent.scheduled_post_job" to job store "default"
+2026-01-31 17:57:25,469 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-31 17:57:25,469 - scheduler - INFO - Scheduler started
+2026-01-31 17:57:25,469 - scheduler - INFO - Active jobs: 1
+2026-01-31 17:57:25,469 - scheduler - INFO -   - daily_linkedin_post: 2026-01-31 17:58:00-07:00
+2026-01-31 17:57:25,469 - __main__ - INFO - Active scheduled jobs: 1
+2026-01-31 17:57:25,469 - __main__ - INFO -   - daily_linkedin_post: Next run at 2026-01-31 17:58:00-07:00
+2026-01-31 17:57:25,469 - __main__ - INFO - LinkedIn Agent is running. Press Ctrl+C to stop.
+2026-01-31 17:58:00,002 - apscheduler.executors.default - INFO - Running job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='17', minute='58'], next run at: 2026-02-01 17:58:00 MST)" (scheduled at 2026-01-31 17:58:00-07:00)
+2026-01-31 17:58:00,002 - __main__ - INFO - ============================================================
+2026-01-31 17:58:00,003 - __main__ - INFO - Executing scheduled LinkedIn post
+2026-01-31 17:58:00,003 - __main__ - INFO - ============================================================
+2026-01-31 17:58:00,003 - topic_loader - INFO - Using random custom topic: Python Performance Optimization
+2026-01-31 17:58:00,003 - __main__ - INFO - Starting post creation for topic: Python Performance Optimization
+2026-01-31 17:58:00,003 - __main__ - INFO - Generating content with LangChain agent...
+2026-01-31 17:58:08,650 - httpx - INFO - HTTP Request: POST https://api.anthropic.com/v1/messages "HTTP/1.1 200 OK"
+2026-01-31 17:58:08,662 - content_generator - INFO - Generated post successfully for topic: Python Performance Optimization
+2026-01-31 17:58:08,662 - __main__ - INFO - Content generated (1418 characters)
+2026-01-31 17:58:08,662 - __main__ - INFO - Content preview: **Your Python code works. But is it working efficiently?**
+
+I've reviewed hundreds of production cod...
+2026-01-31 17:58:08,662 - __main__ - INFO - Connecting to LinkedIn via MCP...
+2026-01-31 17:58:08,770 - mcp_linkedin_client - INFO - Successfully connected to LinkedIn MCP server
+2026-01-31 17:58:08,774 - mcp_linkedin_client - INFO - Post created successfully: meta=None content=[TextContent(type='text', text='{\n  "success": true,\n  "message": "Mock post created successfully (not posted to real LinkedIn)",\n  "post": {\n    "id": "mock-post-1",\n    "text": "**Your Python code works. But is it working efficiently?**\\n\\nI\'ve reviewed hundreds of production codebases, and the pattern is consistent: most performance issues stem from three overlooked areas.\\n\\n**1. Profile Before You Optimize**\\n\\nDon\'t guess where the bottleneck is. Use cProfile or py-spy to identify actual performance drains. I\'ve seen teams spend weeks optimizing functions that consumed less than 2% of runtime while ignoring the real culprits.\\n\\n**2. Embrace Async When It Makes Sense**\\n\\nIf your application is I/O-bound—API calls, database queries, file operations—async programming can dramatically improve throughput. But remember: async isn\'t a silver bullet for CPU-bound tasks. Know the difference.\\n\\n**3. The Low-Hanging Fruit**\\n\\nBefore diving into complex optimizations, check these fundamentals:\\n- Are you using list comprehensions instead of loops where appropriate?\\n- Have you eliminated unnecessary database queries?\\n- Are you caching expensive computations?\\n\\n**The Real Cost of Slow Code**\\n\\nPerformance isn\'t just about speed. It\'s about infrastructure costs, user experience, and your team\'s ability to scale. A 30% performance improvement can translate to thousands in reduced cloud spending.\\n\\nWhat\'s your go-to technique for identifying performance bottlenecks? I\'d love to hear what\'s worked in your projects.\\n\\n#Python #Programming #SoftwareDevelopment #PerformanceOptimization #TechLeadership",\n    "visibility": "PUBLIC",\n    "author": "mock-user-12345",\n    "createdAt": "2026-02-01T00:58:08.771Z",\n    "likes": 0,\n    "comments": 0,\n    "shares": 0,\n    "url": "https://www.linkedin.com/feed/update/mock-post-1"\n  },\n  "note": "This is a simulated response. No real LinkedIn post was made."\n}', annotations=None, meta=None)] structuredContent=None isError=False
+2026-01-31 17:58:08,777 - mcp_linkedin_client - INFO - Exiting LinkedIn MCP client with message: 
+2026-01-31 17:58:08,778 - __main__ - INFO - Post published successfully! Result: meta=None content=[TextContent(type='text', text='{\n  "success": true,\n  "message": "Mock post created successfully (not posted to real LinkedIn)",\n  "post": {\n    "id": "mock-post-1",\n    "text": "**Your Python code works. But is it working efficiently?**\\n\\nI\'ve reviewed hundreds of production codebases, and the pattern is consistent: most performance issues stem from three overlooked areas.\\n\\n**1. Profile Before You Optimize**\\n\\nDon\'t guess where the bottleneck is. Use cProfile or py-spy to identify actual performance drains. I\'ve seen teams spend weeks optimizing functions that consumed less than 2% of runtime while ignoring the real culprits.\\n\\n**2. Embrace Async When It Makes Sense**\\n\\nIf your application is I/O-bound—API calls, database queries, file operations—async programming can dramatically improve throughput. But remember: async isn\'t a silver bullet for CPU-bound tasks. Know the difference.\\n\\n**3. The Low-Hanging Fruit**\\n\\nBefore diving into complex optimizations, check these fundamentals:\\n- Are you using list comprehensions instead of loops where appropriate?\\n- Have you eliminated unnecessary database queries?\\n- Are you caching expensive computations?\\n\\n**The Real Cost of Slow Code**\\n\\nPerformance isn\'t just about speed. It\'s about infrastructure costs, user experience, and your team\'s ability to scale. A 30% performance improvement can translate to thousands in reduced cloud spending.\\n\\nWhat\'s your go-to technique for identifying performance bottlenecks? I\'d love to hear what\'s worked in your projects.\\n\\n#Python #Programming #SoftwareDevelopment #PerformanceOptimization #TechLeadership",\n    "visibility": "PUBLIC",\n    "author": "mock-user-12345",\n    "createdAt": "2026-02-01T00:58:08.771Z",\n    "likes": 0,\n    "comments": 0,\n    "shares": 0,\n    "url": "https://www.linkedin.com/feed/update/mock-post-1"\n  },\n  "note": "This is a simulated response. No real LinkedIn post was made."\n}', annotations=None, meta=None)] structuredContent=None isError=False
+2026-01-31 17:58:08,778 - __main__ - INFO - Scheduled post completed successfully
+2026-01-31 17:58:08,778 - apscheduler.executors.default - INFO - Job "LinkedInAgent.scheduled_post_job (trigger: cron[hour='17', minute='58'], next run at: 2026-02-01 17:58:00 MST)" executed successfully
